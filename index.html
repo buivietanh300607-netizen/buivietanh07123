@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bùi Việt Anh | Robotics & AI Student Portfolio</title>
+    <meta name="description" content="Portfolio cá nhân của Bùi Việt Anh - Sinh viên ngành Robot và Trí tuệ nhân tạo, Đại học Công nghệ - ĐHQGHN. Nơi lưu trữ dự án, kỹ năng và hành trình nghiên cứu khoa học.">
+    <meta name="keywords" content="Bùi Việt Anh, UET, Robot và Trí tuệ nhân tạo, Soft Robotics, Prompt Engineering, AI Ethics">
+    <meta name="author" content="Bùi Việt Anh">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        techBlue: '#0ea5e9',
+                        techPurple: '#a855f7',
+                        darkBg: '#0f172a',
+                        lightBg: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+        html { scroll-padding-top: 5rem; }
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #0f172a; }
+        body::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+        body.light::-webkit-scrollbar-track { background: #f8fafc; }
+        body.light::-webkit-scrollbar-thumb { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-lightBg text-slate-800 dark:bg-darkBg dark:text-slate-200 transition-colors duration-300 font-sans antialiased">
+
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-darkBg text-white transition-opacity duration-500">
+        <div class="w-16 h-16 border-4 border-techBlue border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p class="text-sm font-mono tracking-widest text-techBlue animate-pulse">INITIALIZING SYSTEM...</p>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-40 backdrop-blur-md bg-white/70 dark:bg-darkBg/70 border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#home" class="font-mono text-xl font-bold bg-gradient-to-r from-techBlue to-techPurple bg-clip-text text-transparent">
+                &lt;VIET ANH.AI /&gt;
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" class="hover:text-techBlue transition-colors">Trang chủ</a>
+                <a href="#about" class="hover:text-techBlue transition-colors">Giới thiệu</a>
+                <a href="#projects" class="hover:text-techBlue transition-colors">Dự án</a>
+                <a href="#skills" class="hover:text-techBlue transition-colors">Kỹ năng</a>
+                <a href="#blog" class="hover:text-techBlue transition-colors">Blog</a>
+                <a href="#summary" class="hover:text-techBlue transition-colors">Tổng kết</a>
+                <a href="#contact" class="hover:text-techBlue transition-colors">Liên hệ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                    <i id="theme-toggle-icon" class="fas fa-moon text-lg text-techPurple dark:text-techBlue"></i>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 dark:text-slate-300 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-darkBg border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#home" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Trang chủ</a>
+            <a href="#about" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Giới thiệu</a>
+            <a href="#projects" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Dự án</a>
+            <a href="#skills" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Kỹ năng</a>
+            <a href="#blog" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Blog</a>
+            <a href="#summary" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Tổng kết</a>
+            <a href="#contact" class="block py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Liên hệ</a>
+        </div>
+    </header>
+
+    <main class="pt-16 overflow-hidden">
+        
+        <section id="home" class="min-h-[calc(100vh-4rem)] flex items-center relative py-12 px-4 sm:px-6 lg:px-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(14,165,233,0.1),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_30%,rgba(14,165,233,0.15),transparent_50%)]"></div>
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                
+                <div class="space-y-6 text-center lg:text-left scroll-reveal">
+                    <div class="inline-flex items-center space-x-2 bg-techBlue/10 text-techBlue dark:text-sky-400 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase">
+                        <i class="fas fa-robot animate-bounce"></i> <span>UET Student - VNU</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                        Xin chào, mình là <br>
+                        <span class="bg-gradient-to-r from-techBlue via-indigo-500 to-techPurple bg-clip-text text-transparent">Bùi Việt Anh</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-400">
+                        Ngành Robot và Trí tuệ nhân tạo (Robotics & AI)
+                    </p>
+                    <p class="text-lg text-slate-500 dark:text-slate-400 italic max-w-lg mx-auto lg:mx-0 border-l-4 border-techPurple pl-4 font-mono">
+                        "Learning Robotics, Building Intelligence."
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projects" class="px-6 py-3 bg-gradient-to-r from-techBlue to-indigo-600 hover:from-techBlue hover:to-techPurple text-white font-medium rounded-xl shadow-lg shadow-techBlue/20 transform hover:-translate-y-0.5 transition-all">
+                            Xem dự án <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                        <a href="#contact" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-medium rounded-xl transition-all">
+                            Liên hệ với mình
+                        </a>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-200 dark:border-slate-800 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-techBlue">4+</h3>
+                            <p class="text-xs text-slate-500 font-mono">DỰ ÁN NGHIÊN CỨU</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-techPurple">AI & AI</h3>
+                            <p class="text-xs text-slate-500 font-mono">STUDENT LEVEL</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-emerald-500">Kỷ Nguyên</h3>
+                            <p class="text-xs text-slate-500 font-mono">DIGITAL SKILLS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center items-center relative scroll-reveal">
+                    <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-techBlue to-techPurple opacity-20 blur-3xl absolute animate-pulse"></div>
+                    <div class="relative group p-4 border border-slate-200 dark:border-slate-800 rounded-3xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-md shadow-2xl overflow-hidden max-w-sm sm:max-w-md">
+                        <div class="absolute inset-0 bg-gradient-to-r from-techBlue/10 to-techPurple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 flex flex-col items-center justify-center p-8 text-center text-white relative">
+                            <i class="fas fa-user-astronaut text-7xl text-techBlue mb-4 animate-float"></i>
+                            <div class="font-mono text-sm text-slate-400 space-y-1">
+                                <p class="text-emerald-400">&gt;_ VIETANH_SYSTEM_ACTIVE</p>
+                                <p>SYS.LOC: UET_VNU_HANOI</p>
+                                <p>PROG: PYTHON / C++ / ML</p>
+                                <p class="text-techPurple">STATUS: CONTINUOUS_LEARNING</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Giới Thiệu Bản Thân</h2>
+                    <div class="h-1 w-20 bg-gradient-to-r from-techBlue to-techPurple mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div class="space-y-6 text-lg text-slate-600 dark:text-slate-300 scroll-reveal">
+                        <p class="leading-relaxed">
+                            Chào bạn! Mình là một sinh viên năm thứ nhất đam mê công nghệ tại <strong class="text-slate-900 dark:text-white">Trường Đại học Công nghệ - ĐHQGHN (UET)</strong>, đang theo học ngành chuyên sâu <strong class="text-techBlue">Robot và Trí tuệ nhân tạo (Robotics & AI)</strong>. 
+                        </p>
+                        <p class="leading-relaxed">
+                            Với khát khao làm chủ các công nghệ tiên phong của cuộc cách mạng công nghiệp 4.0, định hướng phát triển dài hạn của mình là trở thành một <strong class="text-techPurple">Kỹ sư Nghiên cứu và Phát triển Robotics & AI</strong> xuất sắc. Mình đặc biệt tập trung tìm tòi các giải pháp về hệ thống robot thông minh, thị giác máy tính, lý thuyết điều khiển tự động và các mô hình thuật toán AI ứng dụng thực tiễn.
+                        </p>
+                        
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-3 flex items-center">
+                                <i class="fas fa-bullseye text-techBlue mr-2"></i> Mục tiêu học tập cốt lõi
+                            </h4>
+                            <p class="text-sm leading-relaxed">
+                                Không chỉ dừng lại ở lý thuyết, mình luôn chủ động tích lũy hệ thống kỹ năng số toàn diện, thiết lập nền tảng nghiên cứu khoa học vững chắc, đồng thời không ngừng triển khai các dự án học tập thực tế để từng bước định hình thương hiệu cá nhân.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 scroll-reveal">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                            <i class="fas fa-history text-techPurple mr-2"></i> Lộ Trình & Timeline Học Tập
+                        </h3>
+                        <div class="relative border-l border-slate-200 dark:border-slate-800 pl-6 ml-3 space-y-8">
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-0 bg-techBlue text-white w-4 h-4 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-darkBg"></div>
+                                <span class="text-xs font-mono text-techBlue font-bold bg-techBlue/10 px-2 py-0.5 rounded">Hiện tại (Năm 1 UET)</span>
+                                <h4 class="font-bold text-slate-900 dark:text-white mt-1">Xây dựng nền tảng & Nghiên cứu Sơ khởi</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tập trung học toán giải tích, đại số tuyến tính, lập trình cơ bản (C++/Python), nghiên cứu tổng quan về Soft Robotics, Đạo đức học AI và quy trình nghiên cứu khoa học chuẩn hóa.</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-0 bg-slate-400 dark:bg-slate-700 text-white w-4 h-4 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-darkBg"></div>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Tương lai gần (Năm 2 - Năm 3)</span>
+                                <h4 class="font-bold text-slate-900 dark:text-white mt-1">Chuyên sâu Thị giác máy tính & Hệ thống nhúng</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Học sâu về Machine Learning, xử lý ảnh với OpenCV, thiết kế mạch phần cứng, hệ điều hành Robot (ROS) và tham gia các lab nghiên cứu tại trường.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Các Dự Án Học Tập & Nghiên Cứu</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Các minh chứng cụ thể cho năng lực tự học, phân tích và áp dụng công nghệ số vào chuyên ngành Robotics & AI.</p>
+                    <div class="h-1 w-20 bg-gradient-to-r from-techBlue to-techPurple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="group relative flex flex-col justify-between p-6 bg-white dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl hover:shadow-2xl hover:border-techBlue/30 transition-all duration-300 scroll-reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-mono text-techBlue bg-techBlue/10 px-2 py-1 rounded">Research Project</span>
+                                <i class="fas fa-heartbeat text-xl text-pink-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-techBlue transition-colors">
+                                Robot mềm (Soft Robotics) trong Y sinh và Phục hồi chức năng
+                            </h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
+                                Nghiên cứu chuyên sâu về Soft Robotics và ứng dụng Soft Exosuits trong phục hồi chức năng sau đột quỵ.
+                            </p>
+                            <div class="space-y-2 mb-4 text-xs font-medium text-slate-600 dark:text-slate-300">
+                                <p><strong class="text-slate-800 dark:text-slate-100">Mục tiêu:</strong> Làm chủ kiến thức cơ cấu truyền động mềm và đánh giá tài liệu khoa học.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Quá trình:</strong> Tổng hợp phân tích 12 nguồn học thuật uy tín toàn cầu, đánh giá độ tin cậy nghiêm ngặt.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Kỹ năng đạt được:</strong> Research Skills, Academic Evaluation, Information Literacy.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Soft Robotics</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Medical Robotics</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Research</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-xs text-techBlue font-bold hover:underline">
+                                <i class="fas fa-file-pdf mr-1.5"></i> Tài liệu PDF Đính Kèm
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group relative flex flex-col justify-between p-6 bg-white dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl hover:shadow-2xl hover:border-techPurple/30 transition-all duration-300 scroll-reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-mono text-techPurple bg-techPurple/10 px-2 py-1 rounded">AI Practical</span>
+                                <i class="fas fa-terminal text-xl text-techBlue"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-techPurple transition-colors">
+                                Ứng dụng Prompt Engineering trong học tập
+                            </h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
+                                Nghiên cứu và thực hành kỹ thuật thiết kế câu lệnh để tối ưu hóa chất lượng dữ liệu đầu ra của các mô hình ngôn ngữ lớn (LLM).
+                            </p>
+                            <div class="space-y-2 mb-4 text-xs font-medium text-slate-600 dark:text-slate-300">
+                                <p><strong class="text-slate-800 dark:text-slate-100">Mục tiêu:</strong> Làm chủ AI tạo sinh phục vụ học thuật chuyên ngành kỹ thuật phức tạp.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Quá trình:</strong> Xây dựng bộ prompt so sánh để giải thích Inverse Kinematics, tóm tắt Deep Learning và khởi tạo ma trận câu hỏi Neural Networks.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Kỹ năng đạt được:</strong> Prompt Engineering, AI Literacy, Critical Thinking.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">AI</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Prompt Engineering</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">ChatGPT</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-xs text-techPurple font-bold hover:underline">
+                                <i class="fas fa-file-pdf mr-1.5"></i> Báo cáo Kỹ thuật PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group relative flex flex-col justify-between p-6 bg-white dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl hover:shadow-2xl hover:border-emerald-400/30 transition-all duration-300 scroll-reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-mono text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded">Ethics & Research</span>
+                                <i class="fas fa-scale-balanced text-xl text-emerald-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-emerald-500 transition-colors">
+                                Sử dụng AI có trách nhiệm trong học tập và nghiên cứu
+                            </h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
+                                Phân tích sâu sắc các chính sách sử dụng AI tại UET và xây dựng khung nguyên tắc ứng dụng AI minh bạch.
+                            </p>
+                            <div class="space-y-2 mb-4 text-xs font-medium text-slate-600 dark:text-slate-300">
+                                <p><strong class="text-slate-800 dark:text-slate-100">Mục tiêu:</strong> Định hình tư duy đạo đức công nghệ chuẩn mực khi áp dụng AI vào nghiên cứu kỹ thuật.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Quá trình:</strong> Khảo sát quy chuẩn liêm chính học thuật của UET; ứng dụng mô phỏng đạo đức AI trong điều khiển robot từ xa (Teleoperation Robotics).</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Kỹ năng đạt được:</strong> AI Ethics, Academic Integrity, Responsible AI.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">AI Ethics</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Responsible AI</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Education</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-xs text-emerald-500 font-bold hover:underline">
+                                <i class="fas fa-file-pdf mr-1.5"></i> Cẩm nang Nguyên tắc PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="group relative flex flex-col justify-between p-6 bg-white dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl hover:shadow-2xl hover:border-amber-400/30 transition-all duration-300 scroll-reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-mono text-amber-500 bg-amber-500/10 px-2 py-1 rounded">Collaboration</span>
+                                <i class="fas fa-users text-xl text-amber-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-amber-500 transition-colors">
+                                Ứng dụng công cụ cộng tác trực tuyến trong nghiên cứu AI
+                            </h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">
+                                Dự án tối ưu hiệu suất làm việc nhóm từ xa dựa trên nền tảng sinh thái Google Workspace phục vụ đề tài Teleoperation Robotics.
+                            </p>
+                            <div class="space-y-2 mb-4 text-xs font-medium text-slate-600 dark:text-slate-300">
+                                <p><strong class="text-slate-800 dark:text-slate-100">Mục tiêu:</strong> Quản trị dự án hiệu quả, giảm thiểu xung đột dữ liệu và tối đa hóa sức mạnh tập thể.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Quá trình:</strong> Thiết lập sơ đồ Gantt trên Google Sheets, đồng bộ hóa nội dung báo cáo qua Docs và phân mảnh lưu trữ an toàn trên Drive.</p>
+                                <p><strong class="text-slate-800 dark:text-slate-100">Kỹ năng đạt được:</strong> Teamwork, Collaboration, Project Management.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Teamwork</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Collaboration</span>
+                                <span class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Digital Skills</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-xs text-amber-500 font-bold hover:underline">
+                                <i class="fas fa-file-pdf mr-1.5"></i> Nhật ký Cộng tác PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Hồ Sơ Kỹ Năng Kỹ Thuật Số</h2>
+                    <div class="h-1 w-20 bg-gradient-to-r from-techBlue to-techPurple mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md scroll-reveal">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-2.5 bg-techBlue/10 text-techBlue rounded-lg"><i class="fas fa-code"></i></div>
+                            <h3 class="text-lg font-bold">Programming</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Python</span><span>70%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techBlue h-full rounded-full transition-all duration-1000" style="width: 70%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>C++</span><span>65%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techBlue h-full rounded-full transition-all duration-1000" style="width: 65%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>HTML/CSS</span><span>75%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techBlue h-full rounded-full transition-all duration-1000" style="width: 75%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>JavaScript</span><span>60%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techBlue h-full rounded-full transition-all duration-1000" style="width: 60%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md scroll-reveal">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-2.5 bg-techPurple/10 text-techPurple rounded-lg"><i class="fas fa-brain"></i></div>
+                            <h3 class="text-lg font-bold">AI & Robotics</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Robotics Fundamentals</span><span>60%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techPurple h-full rounded-full transition-all duration-1000" style="width: 60%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Machine Learning Theory</span><span>55%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techPurple h-full rounded-full transition-all duration-1000" style="width: 55%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Prompt Engineering</span><span>85%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techPurple h-full rounded-full transition-all duration-1000" style="width: 85%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>AI Ethics & Regulations</span><span>80%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-techPurple h-full rounded-full transition-all duration-1000" style="width: 80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md scroll-reveal">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="p-2.5 bg-emerald-500/10 text-emerald-500 rounded-lg"><i class="fas fa-laptop"></i></div>
+                            <h3 class="text-lg font-bold">Digital Skills</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Google Workspace</span><span>85%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 85%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Canva Design</span><span>75%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 75%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Scientific Research</span><span>65%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 65%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1"><span>Team Collaboration</span><span>80%</span></div>
+                                <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Góc Chia Sẻ & Blog Cá Nhân</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Không gian ghi lại tư duy kỹ thuật, trải nghiệm tự học và những góc nhìn công nghệ mới.</p>
+                    <div class="h-1 w-20 bg-gradient-to-r from-techBlue to-techPurple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between p-5 shadow-sm scroll-reveal">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-techBlue bg-techBlue/10 px-2 py-0.5 rounded">Robotics</span>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white mt-3 mb-2 line-clamp-2 hover:text-techBlue transition-colors cursor-pointer">Soft Robotics và tương lai của y học phục hồi chức năng</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">Khám phá cách các cơ cấu chấp hành mềm mô phỏng cơ sinh học của con người giúp thay đổi hoàn toàn cách chúng ta chế tạo cơ xương ngoài...</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                            <span><i class="far fa-calendar mr-1"></i> Jun 2026</span>
+                            <span class="text-techBlue cursor-pointer">Đọc tiếp <i class="fas fa-chevron-right text-[9px]"></i></span>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between p-5 shadow-sm scroll-reveal">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-techPurple bg-techPurple/10 px-2 py-0.5 rounded">AI Mastery</span>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white mt-3 mb-2 line-clamp-2 hover:text-techPurple transition-colors cursor-pointer">Prompt Engineering: Kỹ năng sinh tồn cho sinh viên</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">Tại sao việc đặt câu lệnh thông minh cho LLM lại phân hóa năng lực học tập của sinh viên trong kỷ nguyên AI tạo sinh?</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                            <span><i class="far fa-calendar mr-1"></i> May 2026</span>
+                            <span class="text-techPurple cursor-pointer">Đọc tiếp <i class="fas fa-chevron-right text-[9px]"></i></span>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between p-5 shadow-sm scroll-reveal">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">Ethics</span>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white mt-3 mb-2 line-clamp-2 hover:text-emerald-500 transition-colors cursor-pointer">Sử dụng AI có trách nhiệm trong trường đại học</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">Ranh giới mong manh giữa việc mượn trợ lý AI để nâng cao hiệu suất học tập và sự lười biếng tư duy vi phạm liêm chính học thuật.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                            <span><i class="far fa-calendar mr-1"></i> May 2026</span>
+                            <span class="text-emerald-500 cursor-pointer">Đọc tiếp <i class="fas fa-chevron-right text-[9px]"></i></span>
+                        </div>
+                    </article>
+
+                    <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between p-5 shadow-sm scroll-reveal">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded">My Journey</span>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white mt-3 mb-2 line-clamp-2 hover:text-amber-500 transition-colors cursor-pointer">Hành trình năm nhất bước vào thế giới Robotics tại UET</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">Những cú "sốc" toán học đại học, áp lực từ những dòng code phần cứng đầu tiên và niềm vui vỡ òa khi mô phỏng thuật toán thành công.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                            <span><i class="far fa-calendar mr-1"></i> Apr 2026</span>
+                            <span class="text-amber-500 cursor-pointer">Đọc tiếp <i class="fas fa-chevron-right text-[9px]"></i></span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Nhìn Lại & Suy Ngẫm Cá Nhân</h2>
+                    <div class="h-1 w-20 bg-gradient-to-r from-techBlue to-techPurple mx-auto rounded-full"></div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 text-base text-slate-600 dark:text-slate-300 leading-relaxed scroll-reveal">
+                    <blockquote class="border-l-4 border-techBlue pl-4 italic font-medium text-slate-800 dark:text-slate-200">
+                        "Là một sinh viên năm nhất ngành Robot và Trí tuệ nhân tạo tại UET, hành trình học kỳ vừa qua đối với mình như một chuyến phiêu lưu công nghệ đầy kịch tính."
+                    </blockquote>
+                    <p>
+                        <strong>Kiến thức & Kỹ năng gặt hái:</strong> Mình không chỉ được tiếp cận với các thuật ngữ chuyên sâu như cấu trúc truyền động của Soft Robotics hay cơ chế tối ưu Prompt, mà quan trọng hơn, mình đã thiết lập được một bộ kỹ năng số vững vàng: từ năng lực phân tích tài liệu học thuật độc lập cho đến kỹ năng cộng tác nhóm mượt mà qua đám mây dữ liệu.
+                    </p>
+                    <p>
+                        <strong>Khó khăn & Cách vượt qua:</strong> Thời gian đầu, mình gặp áp lực rất lớn khi dung hòa giữa khối lượng toán học nặng nề của đại học và lập trình thực tế. Nhiều đêm code lỗi phần cứng không chạy, hoặc đọc các papers tiếng Anh chuyên ngành mà hoa cả mắt. Tuy nhiên, bằng cách áp dụng chính kỹ thuật Prompt Engineering nâng cao để làm "trợ lý gia sư AI", phân rã đầu việc và tích cực thảo luận nhóm, mình đã dần làm chủ được nhịp độ học tập.
+                    </p>
+                    <p>
+                        <strong>Kế hoạch tương lai:</strong> Trong giai đoạn tiếp theo, mình sẽ bắt đầu đi sâu vào nghiên cứu các thuật toán Computer Vision, học chuyên sâu hệ điều hành robot (ROS) và chủ động xin tham gia vào các phòng Lab nghiên cứu trọng điểm của UET.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Kết Nối Với Việt Anh</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Bạn có ý tưởng nghiên cứu chung hoặc cơ hội dự án? Đừng ngần ngại để lại lời nhắn nhé!</p>
+                    <div class="h-1 w-20 bg-gradient-to-r from-techBlue to-techPurple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6 scroll-reveal">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Thông tin liên lạc</h3>
+                        <p class="text-slate-500 dark:text-slate-400 max-w-md">Hệ thống mạng lưới cá nhân luôn trực tuyến. Bạn có thể tương tác với mình qua các nền tảng số dưới đây:</p>
+                        
+                        <div class="space-y-4 font-mono text-sm">
+                            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-300">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-techBlue"><i class="fas fa-envelope"></i></div>
+                                <span>vietanh.uet@vnu.edu.vn</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-300">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white"><i class="fab fa-github"></i></div>
+                                <a href="#" class="hover:underline">github.com/vietanh-robotics</a>
+                            </div>
+                            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-300">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-blue-600"><i class="fab fa-facebook"></i></div>
+                                <a href="#" class="hover:underline">facebook.com/vietanh.vnu</a>
+                            </div>
+                            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-300">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-blue-500"><i class="fab fa-linkedin"></i></div>
+                                <a href="#" class="hover:underline">linkedin.com/in/vietanh-ai</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl scroll-reveal">
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-mono mb-1 uppercase text-slate-500">Họ và tên của bạn</label>
+                                <input type="text" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-techBlue transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono mb-1 uppercase text-slate-500">Địa chỉ Email</label>
+                                <input type="email" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-techBlue transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono mb-1 uppercase text-slate-500">Lời nhắn / Nội dung công việc</label>
+                                <textarea rows="4" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-techBlue transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-techBlue to-techPurple text-white font-medium rounded-xl shadow-lg transition-transform active:scale-95">
+                                Gửi thông điệp <i class="fas fa-paper-plane ml-1.5 text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs font-mono text-slate-400">
+        <p>&copy; 2026 Bùi Việt Anh. All rights reserved. Built with passion at UET.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Loader
+            const loader = document.getElementById("loader");
+            if (loader) {
+                setTimeout(() => {
+                    loader.classList.add("opacity-0");
+                    setTimeout(() => { loader.style.display = "none"; }, 500);
+                }, 1000);
+            }
+
+            // Darkmode
+            const themeToggleBtn = document.getElementById("theme-toggle");
+            const themeToggleIcon = document.getElementById("theme-toggle-icon");
+            const htmlElement = document.documentElement;
+
+            themeToggleBtn.addEventListener("click", () => {
+                if (htmlElement.classList.contains("dark")) {
+                    htmlElement.classList.remove("dark");
+                    themeToggleIcon.className = "fas fa-sun text-lg text-amber-500";
+                } else {
+                    htmlElement.classList.add("dark");
+                    themeToggleIcon.className = "fas fa-moon text-lg text-techBlue";
+                }
+            });
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+            // Scroll Animation Reveal
+            const revealElements = document.querySelectorAll(".scroll-reveal");
+            const revealOnScroll = () => {
+                const triggerBottom = window.innerHeight * 0.85;
+                revealElements.forEach(el => {
+                    if (el.getBoundingClientRect().top < triggerBottom) el.classList.add("active");
+                });
+            };
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
